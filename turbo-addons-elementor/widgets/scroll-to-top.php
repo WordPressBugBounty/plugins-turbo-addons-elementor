@@ -468,7 +468,7 @@ class TRAD_Scroll_To_Top extends Widget_Base {
                     var btn = jQuery('#tradBackToTopButton');
                     const scrollDuration = <?php echo wp_json_encode( $settings['scroll_duration'] ); ?>;
                     // Show/Hide the button based on scroll position
-                    jQuery(window).scroll(function() {
+                    jQuery(window).on('scroll', function() {
                     if (jQuery(window).scrollTop() > 300) {
                         // Show button when scrolled down
                         btn.css({

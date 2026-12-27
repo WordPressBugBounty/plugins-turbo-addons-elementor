@@ -551,10 +551,10 @@ class Trad_Photo_Stack extends Widget_Base {
                <?php 
                     if (!empty($item['link']['url'])) {
                         $icon_link = $item['link']['url'];
-                        $icon_target = !empty($item['link']['is_external']) ? 'target="_blank"' : 'target="_self"';
-                        $icon_nofollow = !empty($item['link']['nofollow']) ? 'rel="nofollow"' : '';
+                        $icon_target = !empty($item['link']['is_external']) ? '_blank' : '_self';
+                        $icon_nofollow = !empty($item['link']['nofollow']);
 
-                        echo '<a href="' . esc_url($icon_link) . '" ' . esc_attr($icon_target) . ' ' . esc_attr($icon_nofollow) . '>';
+                        echo '<a href="' . esc_url( $icon_link ) . '" target="' . esc_attr( $icon_target ) . '"' . ( $icon_nofollow ? ' rel="nofollow"' : '' ) . '>';
                     }
 
                     if( !empty( $item['image']['url'] ) ) {

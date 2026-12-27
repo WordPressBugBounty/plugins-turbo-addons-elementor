@@ -16,7 +16,7 @@ require_once __DIR__ . '/templates-tab.php';
 function trad_turbo_guard_cta() {
     $file     = 'turbo-guard/turbo-guard.php';
     $pro_file = 'turbo-guard-pro-premium/turbo-guard-pro.php';
-    $page     = 'https://wp-turbo.com/turbo-guard/';
+    $page     = add_query_arg( array( 'utm_source' => 'turbo-addons', 'utm_medium' => 'plugin', 'utm_campaign' => 'tg-cross-promo', 'utm_content' => 'dashboard-card' ), 'https://wp-turbo.com/turbo-guard/' ) . '#pricing';
     if ( ! function_exists( 'get_plugins' ) ) {
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
@@ -135,37 +135,37 @@ function turbo_addons_admin_page() {
              <!-- ------------------tab1-----section  1// ---------------------------->
                 <div class="trad-dashboard-sec-one">
                     <div class="trad-dashboard-sec-one-left">
-                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.9.6</h3>
+                        <h3 class="trad-dashboard-sub-heading">What's New in Version 1.9.7</h3>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Privacy First</h4>
-                                <p>Usage data is shared only after you opt in. Nothing leaves your site without your consent.</p>
+                                <h4>New: Loop Grid Widget</h4>
+                                <p>Design one card as a Loop Item template and repeat it for posts, products, any post type or categories. Pagination, load more and masonry included. No Elementor Pro needed.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Security Hardening</h4>
-                                <p>Stronger permission and nonce checks in the template library, safer Like/Unlike voting and cleaner asset URLs.</p>
+                                <h4>Smarter Dynamic Tags</h4>
+                                <p>Dynamic tags follow the Loop Grid item they are in, plus new tags: Reading Time, Term Name, Term Image, Product Price and more.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Latest WordPress &amp; Elementor</h4>
-                                <p>Tested with WordPress 7.1, PHP 8.5 and Elementor 4.3, with deprecated Elementor APIs replaced.</p>
+                                <h4>Reliable Template Library</h4>
+                                <p>Templates keep their original images when SVG uploads are off, and templates with widgets from inactive plugins no longer hang.</p>
                             </div>
                         </div>
                         <hr>
                         <div class="trad-updated-list">
                             <img src="<?php echo esc_url(plugin_dir_url(__FILE__) . 'assets/images/updatelist-icon.svg'); ?>" alt="<?php echo esc_attr('update icon'); ?>"> 
                             <div class="trad-updated-list-typography">
-                                <h4>Bug Fixes</h4>
-                                <p>Fixed Scroll Navigation, Modal Popup, Event Calendar and duplicated style controls in Preview Card and Image Icon Card.</p>
+                                <h4>Security &amp; Widget Fixes</h4>
+                                <p>Safer output in several widgets, unpublished templates stay hidden from visitors, and links open in a new tab correctly. Tested with WordPress 7.2 and Elementor 4.4.</p>
                             </div>
                         </div>
                     </div>

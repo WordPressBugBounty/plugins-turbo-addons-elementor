@@ -803,7 +803,7 @@
                     <a href="<?php echo esc_url($button_link); ?>" 
                         class="trad-event-calender-registration-button" 
                         id="trad-event-register-modal"
-                        <?php echo esc_html($is_external); ?> 
+                        <?php echo $is_external ? 'target="_blank"' : ''; ?> 
                         rel="<?php echo esc_attr($nofollow); ?>">
                     <?php echo esc_html($button_text); ?>
                     </a>

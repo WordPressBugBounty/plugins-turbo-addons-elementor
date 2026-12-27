@@ -1080,7 +1080,7 @@ class Trad_Logo_Carousel extends Widget_Base {
 
         <div class="<?php echo esc_attr( implode( ' ', array_filter( $wrapper_classes ) ) ); ?>"
             id="<?php echo esc_attr( 'trad-carousel-logo-' . $widget_id ); ?>"
-            data-config='<?php echo wp_json_encode( $config ); ?>'>
+            data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 
             <div class="swiper trad-main-swiper" dir="<?php echo esc_attr( $direction ); ?>">
                 <div class="swiper-wrapper">

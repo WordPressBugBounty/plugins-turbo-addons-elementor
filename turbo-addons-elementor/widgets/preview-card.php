@@ -1318,7 +1318,7 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 					<img src="<?php echo esc_url( $settings['image']['url'] ); ?>" alt="card_image">
 					
 					<?php if ( 'yes' === $settings['show_image_link'] ) : ?>
-						<a href="<?php echo esc_url( $settings['image_link']['url'] ); ?>" <?php echo esc_attr( $image_target ); ?> <?php echo esc_attr( $image_nofollow ); ?>></a>
+						<a href="<?php echo esc_url( $settings['image_link']['url'] ); ?>" <?php echo $image_target ? 'target="_blank"' : ''; ?> <?php echo $image_nofollow ? 'rel="nofollow"' : ''; ?>></a>
 					<?php endif; ?>
 					
 					<?php if ( 'yes' === $settings['show_top_badge'] ) : ?>
@@ -1328,10 +1328,10 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 				</div>
 			</div>
 			<div class="trad-preview-card-content">
-				<h2 class="trad-preview-card-title" <?php echo esc_attr( $this->get_render_attribute_string( 'card_title' ) ); ?>><?php echo esc_html( $settings['card_title'] ); ?></h2>
+				<h2 class="trad-preview-card-title" <?php $this->print_render_attribute_string( 'card_title' ); ?>><?php echo esc_html( $settings['card_title'] ); ?></h2>
 
 				<div class="trad-preview-card-excerpt"
-					<?php echo esc_attr( $this->get_render_attribute_string( 'item_description' ) ); ?>
+					<?php $this->print_render_attribute_string( 'item_description' ); ?>>
 					<?php
 					$desc = trim( $settings['item_description'] );
 					if ( empty( $desc ) ) {
@@ -1344,8 +1344,8 @@ class TRAD_Preview_Card_Widget extends Widget_Base {
 
 			 <?php if ( 'yes' === $settings['show_preview_card_button'] ) : ?>
 				<a href="<?php echo esc_url( $settings['button_link']['url'] ); ?>"
-					<?php echo esc_attr( $button_target ); ?>
-					<?php echo esc_attr( $button_nofollow ); ?>
+					<?php echo $button_target ? 'target="_blank"' : ''; ?>
+					<?php echo $button_nofollow ? 'rel="nofollow"' : ''; ?>
 					class="trad-preview-button-readmore">
 
 					<?php if ( ! empty( $settings['button_icon']['value'] ) && 'left' === $settings['button_icon_position'] ) : ?>

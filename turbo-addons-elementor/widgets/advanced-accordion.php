@@ -805,7 +805,7 @@ class TRAD_Advanced_Accordion extends Widget_Base {
                     echo do_shortcode( $item['trad_accordion_shortcode'] );
                 } elseif ( 'template' === $item['trad_accordion_content_type'] && ! empty( $item['trad_accordion_template'] ) ) {
                     // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                    echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $item['trad_accordion_template'] );
+                    echo trad_get_template_content( $item['trad_accordion_template'] );
                 }
                 $content_html = ob_get_clean();
 

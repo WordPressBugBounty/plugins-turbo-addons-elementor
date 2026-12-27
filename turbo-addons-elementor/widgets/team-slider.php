@@ -38,7 +38,7 @@ class TRAD_Team_Slider extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['trad-team-slider-style', 'trad-owl-carousel-style', 'owl-carousel-theme','animate-css', ];
+        return ['trad-team-slider-style', 'trad-owl-carousel-style', 'owl-carousel-theme' ];
     }
 
     public function get_script_depends() {

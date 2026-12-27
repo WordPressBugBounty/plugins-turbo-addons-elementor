@@ -693,7 +693,12 @@ class TRAD_Dual_Header extends Widget_Base {
 ?>
 
     <div class="trad-dual-header-text-container <?php echo esc_attr( $layout_class . ' ' . $color_mode_class . ' ' . $secondary_color_mode_class . ' ' . $suffix_color_mode_class ); ?>">
-        <span class="trad-dual-header-primary"><?php echo esc_html( $primary_text ); ?></span> <span class="trad-dual-header-secondary"><?php echo esc_html( $secondary_text ); ?></span><?php if ( $suffix_text ) : ?> <span class="trad-dual-header-suffix"><?php echo esc_html( $suffix_text ); ?></span><?php endif; ?>
+        <?php
+        // The space between the parts sits inside the next span, so it is rendered at that span's font size.
+        // A bare space between the spans used the container's base size (16px), so with large headings
+        // "Decisions Built for" read as "Decisions Builtfor".
+        ?>
+        <span class="trad-dual-header-primary"><?php echo esc_html( $primary_text ); ?></span><span class="trad-dual-header-secondary"> <?php echo esc_html( $secondary_text ); ?></span><?php if ( $suffix_text ) : ?><span class="trad-dual-header-suffix"> <?php echo esc_html( $suffix_text ); ?></span><?php endif; ?>
     </div>
     <?php
 }

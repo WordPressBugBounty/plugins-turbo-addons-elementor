@@ -1,0 +1,197 @@
+/* Turbo Addons — Loop Grid */
+.trad-loop-grid {
+	--trad-lg-columns: 3;
+	--trad-lg-column-gap: 20px;
+	--trad-lg-row-gap: 20px;
+	--trad-lg-spinner: currentColor;
+	width: 100%;
+}
+
+.trad-loop-grid__items {
+	display: grid;
+	grid-template-columns: repeat(var(--trad-lg-columns), minmax(0, 1fr));
+	column-gap: var(--trad-lg-column-gap);
+	row-gap: var(--trad-lg-row-gap);
+}
+
+.trad-loop-grid__item {
+	min-width: 0;
+}
+
+.trad-loop-grid__item > .elementor {
+	width: 100%;
+}
+
+/* Equal height: every card stretches to the tallest card of its row. */
+.trad-loop-grid-equal-yes .trad-loop-grid__items {
+	align-items: stretch;
+}
+
+.trad-loop-grid-equal-yes .trad-loop-grid__item,
+.trad-loop-grid-equal-yes .trad-loop-grid__item > .elementor {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.trad-loop-grid-equal-yes .trad-loop-grid__item > .elementor > .e-con,
+.trad-loop-grid-equal-yes .trad-loop-grid__item > .elementor > .elementor-section,
+.trad-loop-grid-equal-yes .trad-loop-grid__item > .elementor > .elementor-section-wrap {
+	flex-grow: 1;
+}
+
+.trad-loop-grid-equal-yes .trad-loop-grid__item > .elementor > .elementor-section > .elementor-container {
+	height: 100%;
+}
+
+/* Masonry: JS sets grid-row-end on each item (rows of 1px). */
+.trad-loop-grid--masonry .trad-loop-grid__items {
+	align-items: start;
+}
+
+.trad-loop-grid--masonry.trad-loop-grid--masonry-ready .trad-loop-grid__items {
+	grid-auto-rows: 1px;
+	row-gap: 0;
+}
+
+.trad-loop-grid--masonry.trad-loop-grid--masonry-ready .trad-loop-grid__item {
+	padding-bottom: var(--trad-lg-row-gap);
+}
+
+/* Pagination */
+.trad-loop-grid__pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 32px;
+}
+
+.trad-loop-grid__pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.4em;
+	padding: 0.5em 0.8em;
+	border: 1px solid transparent;
+	line-height: 1;
+	text-decoration: none;
+	transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.trad-loop-grid__pagination .page-numbers.current {
+	font-weight: 700;
+}
+
+.trad-loop-grid__pagination .page-numbers.disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+/* Load more / infinite scroll */
+.trad-loop-grid__load-more-wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	margin-top: 32px;
+}
+
+.trad-loop-grid__load-more-wrap--infinite {
+	min-height: 1px;
+}
+
+.trad-loop-grid__load-more {
+	cursor: pointer;
+	transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+
+.trad-loop-grid__load-more--infinite {
+	display: block;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	opacity: 0;
+}
+
+.trad-loop-grid__spinner {
+	display: none;
+	width: 28px;
+	height: 28px;
+	border: 3px solid var(--trad-lg-spinner);
+	border-right-color: transparent;
+	border-radius: 50%;
+	opacity: 0.7;
+	animation: trad-lg-spin 0.8s linear infinite;
+}
+
+.trad-loop-grid.is-loading .trad-loop-grid__spinner {
+	display: inline-block;
+}
+
+.trad-loop-grid.is-loading .trad-loop-grid__load-more:not(.trad-loop-grid__load-more--infinite) {
+	display: none;
+}
+
+.trad-loop-grid.is-loading .trad-loop-grid__pagination {
+	opacity: 0.5;
+	pointer-events: none;
+}
+
+.trad-loop-grid.is-loading .trad-loop-grid__items {
+	transition: opacity 0.2s;
+}
+
+.trad-loop-grid.is-paging .trad-loop-grid__items {
+	opacity: 0.45;
+}
+
+.trad-loop-grid__no-more {
+	opacity: 0.75;
+	font-size: 0.95em;
+}
+
+.trad-loop-grid__nothing-found {
+	padding: 24px 0;
+}
+
+@keyframes trad-lg-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Editor placeholder */
+.trad-loop-grid__placeholder {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 40px 24px;
+	border: 2px dashed #d5dadf;
+	border-radius: 8px;
+	background: #f9fafb;
+	color: #69727d;
+	text-align: center;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.trad-loop-grid__placeholder .eicon-loop-builder {
+	font-size: 32px;
+	color: #9da5ae;
+}
+
+.trad-loop-grid__placeholder p {
+	margin: 0;
+	max-width: 420px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.trad-loop-grid__spinner {
+		animation-duration: 2s;
+	}
+}

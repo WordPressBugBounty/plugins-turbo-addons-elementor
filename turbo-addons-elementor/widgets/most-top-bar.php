@@ -365,10 +365,10 @@ class TRAD_Top_Bar extends Widget_Base {
                         <div class="elementor-icon trad-most-top-bar-icon-wrapper">
                             <?php if ( ! empty( $item['icon']['value'] ) ) :
                                 $icon_link = $item['icon_link']['url'] ?? '';
-                                $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
-                                $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                                $icon_target = ! empty( $item['icon_link']['is_external'] );
+                                $icon_nofollow = ! empty( $item['icon_link']['nofollow'] );
                             ?>
-                                <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo esc_attr($icon_target) . ' ' . esc_attr($icon_nofollow); ?>>
+                                <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target ? ' target="_blank"' : ''; ?><?php echo $icon_nofollow ? ' rel="nofollow"' : ''; ?>>
                                 <?php
                                         // Render the icon with inline color directly on the icon element
                                         Icons_Manager::render_icon(
@@ -399,10 +399,10 @@ class TRAD_Top_Bar extends Widget_Base {
                         <div class="elementor-icon trad-most-top-bar-icon-wrapper">
                             <?php if ( ! empty( $item['icon']['value'] ) ) :
                                 $icon_link = $item['icon_link']['url'] ?? '';
-                                $icon_target = $item['icon_link']['is_external'] ? ' target="_blank"' : '';
-                                $icon_nofollow = $item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                                $icon_target = ! empty( $item['icon_link']['is_external'] );
+                                $icon_nofollow = ! empty( $item['icon_link']['nofollow'] );
                             ?>
-                                <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo esc_attr($icon_target) . ' ' . esc_attr($icon_nofollow); ?>>
+                                <a href="<?php echo esc_url( $icon_link ); ?>"<?php echo $icon_target ? ' target="_blank"' : ''; ?><?php echo $icon_nofollow ? ' rel="nofollow"' : ''; ?>>
                                 <?php
                                         // Render the icon with inline color directly on the icon element
                                         Icons_Manager::render_icon(

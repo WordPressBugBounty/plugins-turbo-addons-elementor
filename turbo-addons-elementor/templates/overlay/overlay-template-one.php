@@ -27,10 +27,10 @@
                 <div class="elementor-icon trad-social-icon">
                     <?php if ( ! empty( $trad_item['icon']['value'] ) ) :
                         $trad_icon_link = $trad_item['icon_link']['url'] ?? '';
-                        $trad_icon_target = $trad_item['icon_link']['is_external'] ? ' target="_blank"' : '';
-                        $trad_icon_nofollow = $trad_item['icon_link']['nofollow'] ? ' rel="nofollow"' : '';
+                        $trad_icon_target = ! empty( $trad_item['icon_link']['is_external'] );
+                        $trad_icon_nofollow = ! empty( $trad_item['icon_link']['nofollow'] );
                     ?>
-                        <a href="<?php echo esc_url( $trad_icon_link ); ?>"<?php echo esc_attr($trad_icon_target) . esc_attr($trad_icon_nofollow); ?>>
+                        <a href="<?php echo esc_url( $trad_icon_link ); ?>"<?php echo $trad_icon_target ? ' target="_blank"' : ''; ?><?php echo $trad_icon_nofollow ? ' rel="nofollow"' : ''; ?>>
                             <?php
                             \Elementor\Icons_Manager::render_icon(
                                 $trad_item['icon'],
@@ -50,11 +50,11 @@
 
     <?php if ( 'yes' === $settings['show_overlay_button'] ) : 
     $trad_button_url    = ! empty( $settings['trad_overlay_image_button_link']['url'] ) ? esc_url( $settings['trad_overlay_image_button_link']['url'] ) : '#';
-    $trad_button_target = $settings['trad_overlay_image_button_link']['is_external'] ? ' target="_blank"' : '';
-    $trad_button_rel    = $settings['trad_overlay_image_button_link']['nofollow'] ? ' rel="nofollow"' : '';
+    $trad_button_target = ! empty( $settings['trad_overlay_image_button_link']['is_external'] );
+    $trad_button_rel    = ! empty( $settings['trad_overlay_image_button_link']['nofollow'] );
     ?>
         <a class="trad-image-overlay-template-two-text-link <?php echo esc_attr( $dynamic_class_default_button ); ?>"
-        href="<?php echo esc_url( $trad_button_url) ; ?>"<?php echo esc_attr( $trad_button_target ) . esc_attr($trad_button_rel); ?>>
+        href="<?php echo esc_url( $trad_button_url) ; ?>"<?php echo $trad_button_target ? ' target="_blank"' : ''; ?><?php echo $trad_button_rel ? ' rel="nofollow"' : ''; ?>>
             <?php echo esc_html( sanitize_text_field( $settings['trad_overlay_image_button_text'] ) ); ?>
         </a>
     <?php endif; ?>

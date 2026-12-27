@@ -1347,7 +1347,7 @@ class Trad_Contact_Form_7 extends Widget_Base {
                     </<?php Utils::print_validated_html_tag( $settings['trad_turbo_contact_form_title_tag'] ); ?>>
                 <?php } ?>
                         
-                <?php echo do_shortcode( '[contact-form-7 id="' . $settings['trad_turbo_contact_form_list'] . '" ]' ); ?>
+                <?php echo do_shortcode( '[contact-form-7 id="' . absint( $settings['trad_turbo_contact_form_list'] ) . '" ]' ); ?>
             </div>
             
             <?php

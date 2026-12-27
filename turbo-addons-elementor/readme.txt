@@ -1,10 +1,10 @@
 ﻿=== Turbo Addons Elementor ===
 Contributors: TurboAddons, siraji2017, sharifok, wpanik, rabiulalam01833
 Tags: elementor addons, elementor widgets, elementor templates, free elementor addons, elementor woocommerce
-Requires at least: 5.0
-Tested up to: 7.1
+Requires at least: 5.3.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.6
+Stable tag: 1.9.7
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -17,7 +17,7 @@ Turbo Addons for Elementor offers 90+ widgets & 200+ modern ready templates - fr
 
 ## TURBO ADDONS ELEMENTOR HAS 90+ ADVANCED FREE AND PRO ELEMENTOR WIDGETS WITH 200+ READY TEMPLATES, BLOCK, SECTIONS, ELEMENTS & BEST WOOCOMMERCE WIDGETS FOR ELEMENTOR.
 
-https://youtu.be/INXYWM6WRvE?si=GasBwlm-AS-AD6Bx
+https://youtu.be/zHX3cJlaORM?si=7uqjnUw1iktsVn6G
 
 ## Why Choose Turbo Addons for Elementor?
 
@@ -51,6 +51,8 @@ Insert a dynamic tag into any compatible text, image, or link field and the cont
 * [Cattle Farm](https://turbo-addons.com/turbo-templates/cattle-farm-dairy-elementor-template-kit/)
 
 **[Explore All Templates](https://turbo-addons.com/templates/)**
+
+https://youtu.be/TU9d9UozILg?si=GO7LaWhZUoZQeFTF
 
 
 == Key Features of Turbo Addons for Elementor ==
@@ -263,6 +265,25 @@ Follow these steps to install Turbo Addons for Elementor on your WordPress websi
    - After making the desired changes, click `Publish` or `Update` to save.
 
 == Changelog ==
+
+### Version 1.9.7
+
+1. **Bug Fix**: Template Library: images that WordPress refuses to import (for example SVG icons when SVG uploads are disabled) no longer turn into grey placeholders; the template keeps its original image.
+2. **Bug Fix**: Template Library: a template that contains a widget from a plugin that is not active (for example MetForm) no longer leaves the library spinning forever; the template is inserted without those parts and a message names the missing plugin.
+3. **Bug Fix**: Tooltip widget: the tooltip now appears on hover and respects its Position setting. Its stylesheet only loaded when the Tooltip extension was on (otherwise the tooltip text sat next to the target, always visible), and the tooltip element was missing the attributes the styles look for.
+4. **Bug Fix**: Icon Button: a Box Shadow on a rounded button showed square corners. The button's wrapper clipped the shadow; the button already clips its own hover effect, so the wrapper no longer does.
+5. **Bug Fix**: Audio Player: the widget is shown as enabled on the dashboard, but on sites that never saved the widget settings it was not loaded, so it did not appear in the Elementor panel. It now loads by default like the other widgets.
+6. **New Widget**: Loop Grid — design one card as a "Loop Item" template (Templates > Add New > Loop Item, or the "Create a Template" button in the widget) and repeat it for posts, pages, products, any custom post type, or categories/tags. Query by source, manual selection, current query (archives) or related posts; include/exclude by term, author or post; date range, order, offset, avoid duplicates and a Query ID hook. Columns per device, masonry, equal height, alternate templates and static items with column span; pagination with numbers, previous/next, load more and infinite scroll (page reload or AJAX); "nothing found" message. No Elementor Pro needed.
+7. **Improvement**: Dynamic tags now follow the Loop Grid item they are in (title, featured image, excerpt, author, product URL, etc.), and preview a real post while you edit a Loop Item. New tags: Post Content (short), Reading Time, Term Name, Term Description, Term Post Count, Term URL, Term Image and Product Price.
+8. **Improvement**: A dismissible suggestion to run a free malware scan with Turbo Guard (from the same team). It appears only on the Dashboard, Plugins screen and the Turbo Addons page, after 7 days of use, never while Turbo Guard is active, and never again once dismissed.
+9. **Security**: Preview Card, Metro Grid lightbox, Cookie Consent, News Ticker, Audio Player, Image Carousel and Logo Carousel: text and settings entered in the editor are now escaped correctly, so a user with limited rights cannot add scripts through them.
+10. **Security**: Advanced Accordion and Modal Popup no longer show draft or private Elementor templates to visitors. If you use an unpublished template in one of these widgets, publish it.
+11. **Bug Fix**: Preview Card: a description written as plain text (without a paragraph) was not visible.
+12. **Bug Fix**: "Open in new window" and "nofollow" now work correctly on links in Preview Card, Pricing Table, Data Table, Food Menu, Top Bar, Photo Stack, Event Calendar, Accordion Slider and Image Overlay Effects.
+13. **Bug Fix**: Advanced Search works when WordPress is installed in a subfolder or uses plain permalinks, shows special characters in titles correctly, supports several search boxes on one page and sends fewer requests while typing.
+14. **Bug Fix**: Coupon Code copy button now works on every page load; Countdown Timer no longer runs two timers or shows negative numbers; Counter can count to 0; Like/Unlike shows the visitor's own vote on cached pages.
+15. **Bug Fix**: Template Library: searching for special characters (for example "C++") no longer causes an error, and a failed request shows a message instead of loading forever.
+16. **Compatibility**: Tested with WordPress 7.2, PHP 8.5 and Elementor 4.4. Removed references to scripts and styles that did not exist, and replaced deprecated jQuery event shortcuts.
 
 ### Version 1.9.6
 

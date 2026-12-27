@@ -326,6 +326,7 @@ function trad_get_widget_lists() {
         'modal-popup'                 => 'modal-popup.php',                    // Modal Popup Widget
         // '360-photo-viewer'            => '360-photo-viewer.php',               // 360 Photo Viewer Widget
         'metro-grid'                  => 'metro-grid.php',                     // Metro Grid Widget
+        'loop-grid'                   => 'loop-grid.php',                      // Loop Grid Widget
     ];
 }
 
@@ -383,7 +384,9 @@ function trad_enqueue_scripts_styles() {
     wp_register_style( 'trad-accordion-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/trad_accordion.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/trad_accordion.css' ), 'all' );
     // wp_register_script( 'trad-accordion-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/accordion.js', [ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
 
-    //Tooltip
+    //Tooltip — registered here too so the Tooltip widget gets its CSS even when the Tooltip extension is turned off
+    // (the extension registers the same handle; whichever runs first wins, same file).
+    wp_register_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
     // wp_enqueue_style( 'trad-tooltip-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/tooltip.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/tooltip.css' ), 'all' );
 
     //Floating Effects
@@ -435,6 +438,10 @@ function trad_enqueue_scripts_styles() {
     //Advance Search
     wp_enqueue_style( 'trad-advance-search-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/advance-search.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/advance-search.css' ), 'all' );
     wp_register_script( 'trad-advance-search-script', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/js/advance-search.js',[ 'jquery'], TRAD_TURBO_ADDONS_PLUGIN_VERSION, true );
+    wp_localize_script( 'trad-advance-search-script', 'tradAdvanceSearch', [
+        'restUrl'   => esc_url_raw( rest_url( 'wp/v2/search' ) ),
+        'noResults' => __( 'No results found', 'turbo-addons-elementor' ),
+    ] );
 
     //Scroll To Top
     wp_register_style( 'trad-scroll-to-top-style', TRAD_TURBO_ADDONS_PLUGIN_URL . 'assets/css/custom-css/back-to-top.css', [], filemtime( TRAD_TURBO_ADDONS_PLUGIN_PATH . 'assets/css/custom-css/back-to-top.css' ), 'all' );
@@ -584,7 +591,33 @@ function trad_extension_register() {
         }
     }
 }
-add_action( 'elementor/init', 'trad_extension_register' );  
+add_action( 'elementor/init', 'trad_extension_register' );
+
+if ( ! function_exists( 'trad_get_template_content' ) ) {
+    /**
+     * Render an Elementor template chosen in a widget.
+     *
+     * Draft, private and trashed templates are shown only to users who may read them, so a
+     * widget cannot be used to expose unpublished content to visitors.
+     *
+     * @since 1.9.7
+     *
+     * @param int  $template_id Template ID.
+     * @param bool $with_css    Print the template CSS inline.
+     * @return string
+     */
+    function trad_get_template_content( $template_id, $with_css = false ) {
+        $template_id = absint( $template_id );
+        if ( ! $template_id || ! get_post( $template_id ) ) {
+            return '';
+        }
+        if ( 'publish' !== get_post_status( $template_id ) && ! current_user_can( 'read_post', $template_id ) ) {
+            return '';
+        }
+        return \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $template_id, $with_css );
+    }
+}
+  
 //----------------------------------------------------------- End Extensions Loader --------------------------///
 
 

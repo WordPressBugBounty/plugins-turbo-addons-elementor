@@ -3,7 +3,8 @@
   'use strict';
 
   function initInstance(root) {
-    if (!root) return;
+    if (!root || root.tradAccordionSlider) return; // the Elementor hook and DOMContentLoaded both call this
+    root.tradAccordionSlider = true;
 
     var track   = root.querySelector('.track');
     var wrap    = track ? track.parentElement : null;

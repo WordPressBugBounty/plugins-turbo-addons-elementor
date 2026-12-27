@@ -1036,7 +1036,7 @@ class TRAD_Modal_Popup_Widget extends Widget_Base {
 				$tid = ! empty( $s['content_template'] ) ? (int) $s['content_template'] : 0;
 				if ( $tid ) {
 					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo \Elementor\Plugin::instance()->frontend->get_builder_content_for_display( $tid, true );
+					echo trad_get_template_content( $tid, true );
 				}
 				break;
 			case 'iframe':

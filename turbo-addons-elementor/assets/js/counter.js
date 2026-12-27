@@ -3,7 +3,8 @@ jQuery(window).on('elementor/frontend/init', function () {
         $scope.find('.trad-counter-value').each(function () {
             const $counter = $(this).find('.trad-count-number');
             const start = parseInt($(this).data('start')) || 0;
-            const end = parseInt($(this).data('end')) || 100;
+            const endValue = parseInt($(this).data('end'), 10);
+            const end = isNaN(endValue) ? 100 : endValue; // 0 is a valid end value
             const duration = parseInt($(this).data('duration')) || 2000;
             const separator = $(this).data('separator') || '';
 

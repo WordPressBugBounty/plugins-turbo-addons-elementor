@@ -45,17 +45,40 @@ if ( ! function_exists( 'trad_get_author_id' ) ) {
 			return (int) $post->post_author;
 		}
 
+		$post_id = trad_dynamic_post_id();
+		if ( $post_id && function_exists( 'trad_loop_current_context' ) && ( trad_loop_current_context() || trad_loop_preview_context() ) ) {
+			$post = get_post( $post_id );
+			return $post ? (int) $post->post_author : 0;
+		}
+
 		$queried = get_queried_object();
 		if ( $queried instanceof \WP_User ) {
 			return (int) $queried->ID;
 		}
 
-		if ( is_singular() && get_queried_object_id() ) {
-			$post = get_post( get_queried_object_id() );
+		if ( $post_id ) {
+			$post = get_post( $post_id );
 			return $post ? (int) $post->post_author : 0;
 		}
 
 		return 0;
+	}
+}
+
+if ( ! function_exists( 'trad_dynamic_post_id' ) ) {
+	/**
+	 * Post used by dynamic tags: the current Loop Grid item when one is being
+	 * rendered, otherwise the singular page being viewed.
+	 *
+	 * @since 1.9.6
+	 *
+	 * @return int
+	 */
+	function trad_dynamic_post_id() {
+		if ( function_exists( 'trad_get_context_post_id' ) ) {
+			return (int) trad_get_context_post_id();
+		}
+		return is_singular() ? (int) get_queried_object_id() : 0;
 	}
 }
 
@@ -146,7 +169,7 @@ if ( ! function_exists( 'trad_get_dynamic_url_token_value' ) ) {
 	 * @return string Resolved value. Empty string when the token has no value.
 	 */
 	function trad_get_dynamic_url_token_value( $token, $post_id = 0 ) {
-		$post_id = $post_id ? absint( $post_id ) : ( is_singular() ? get_queried_object_id() : 0 );
+		$post_id = $post_id ? absint( $post_id ) : trad_dynamic_post_id();
 		$post    = $post_id ? get_post( $post_id ) : null;
 
 		$value = '';
@@ -205,7 +228,7 @@ if ( ! function_exists( 'trad_get_dynamic_url_token_value' ) ) {
 				break;
 
 			case 'current_year':
-				$value = gmdate( 'Y' );
+				$value = wp_date( 'Y' );
 				break;
 
 			// Text tokens (used by Turbo Addons text dynamic tags).
@@ -285,11 +308,8 @@ if ( ! function_exists( 'trad_get_dynamic_url_token_value' ) ) {
 
 			// WooCommerce URLs (only resolved when WooCommerce is active).
 			case 'product_url':
-				if ( trad_is_woocommerce_active() ) {
-					$queried = get_queried_object();
-					if ( $queried instanceof \WP_Post && 'product' === $queried->post_type ) {
-						$value = get_permalink( $queried );
-					}
+				if ( trad_is_woocommerce_active() && $post && 'product' === $post->post_type ) {
+					$value = get_permalink( $post );
 				}
 				break;
 
@@ -354,11 +374,50 @@ if ( ! function_exists( 'trad_get_dynamic_url_token_value' ) ) {
 				break;
 
 			case 'add_to_cart_url':
-				if ( trad_is_woocommerce_active() && function_exists( 'wc_get_cart_url' ) ) {
-					$queried = get_queried_object();
-					if ( $queried instanceof \WP_Post && 'product' === $queried->post_type ) {
-						$value = add_query_arg( 'add-to-cart', $queried->ID, wc_get_cart_url() );
+				if ( trad_is_woocommerce_active() && function_exists( 'wc_get_cart_url' ) && $post && 'product' === $post->post_type ) {
+					$value = add_query_arg( 'add-to-cart', $post->ID, wc_get_cart_url() );
+				}
+				break;
+
+			// Term tokens (Loop Grid taxonomy items and term archives).
+			case 'term_name':
+			case 'term_description':
+			case 'term_url':
+			case 'term_count':
+				$term = function_exists( 'trad_get_context_term' ) ? trad_get_context_term() : null;
+				if ( $term ) {
+					if ( 'term_name' === $token ) {
+						$value = $term->name;
+					} elseif ( 'term_description' === $token ) {
+						$value = wp_strip_all_tags( term_description( $term ) );
+					} elseif ( 'term_url' === $token ) {
+						$link  = get_term_link( $term );
+						$value = is_wp_error( $link ) ? '' : $link;
+					} else {
+						$value = (string) $term->count;
 					}
+				}
+				break;
+
+			case 'post_content':
+				if ( $post && ! post_password_required( $post ) ) {
+					$value = wp_trim_words( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ), 55 );
+				}
+				break;
+
+			case 'post_reading_time':
+				if ( $post ) {
+					// Split on spaces: str_word_count() counts only Latin letters.
+					$words = count( preg_split( '/\s+/', trim( wp_strip_all_tags( strip_shortcodes( $post->post_content ) ) ), -1, PREG_SPLIT_NO_EMPTY ) );
+					/* translators: %d: minutes. */
+					$value = sprintf( _n( '%d min read', '%d min read', max( 1, (int) ceil( $words / 200 ) ), 'turbo-addons-elementor' ), max( 1, (int) ceil( $words / 200 ) ) );
+				}
+				break;
+
+			case 'product_price':
+				if ( $post && 'product' === $post->post_type && function_exists( 'wc_get_product' ) ) {
+					$product = wc_get_product( $post->ID );
+					$value   = $product ? wp_strip_all_tags( wc_price( (float) wc_get_price_to_display( $product ) ) ) : '';
 				}
 				break;
 

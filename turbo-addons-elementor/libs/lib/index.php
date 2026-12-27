@@ -238,7 +238,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 				$search_filter = strtolower($search);
 				if (!empty($search_filter)) {
 					$products = array_filter($products, function ($product) use ($search_filter) {
-						return preg_match("/{$search_filter}/", strtolower($product['name']));
+						return false !== strpos(strtolower($product['name'] ?? ''), $search_filter);
 					});
 				}
 
@@ -309,7 +309,7 @@ if (!class_exists('TRAD_Turbo_Template_Library')) {
 							if ( ! empty( $missing_plugins ) ) {
 								$btn = '';
 							} else {
-								$btn = '<a href="#" data-parentsite="' . $parent_site . '" data-id="' . $product['id'] . '" class="insert-tmpl"><i class="eicon-file-download"></i> Insert</a>';
+								$btn = '<a href="#" data-parentsite="' . esc_attr($parent_site) . '" data-id="' . esc_attr($product['id']) . '" class="insert-tmpl"><i class="eicon-file-download"></i> Insert</a>';
 							}
 						}
 		?>

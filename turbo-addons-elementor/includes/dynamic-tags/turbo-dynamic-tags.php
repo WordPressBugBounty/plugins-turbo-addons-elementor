@@ -273,6 +273,48 @@ class TRAD_Text_Current_Time_Tag extends TRAD_Text_Tag {
 	protected function get_value() { return trad_get_dynamic_url_token_value( 'current_time' ); }
 }
 
+class TRAD_Text_Post_Content_Tag extends TRAD_Text_Tag {
+	public function get_name() { return 'trad-post-content'; }
+	public function get_title() { return __( 'Post Content (short)', 'turbo-addons-elementor' ); }
+	protected function get_value() { return trad_get_dynamic_url_token_value( 'post_content' ); }
+}
+
+class TRAD_Text_Reading_Time_Tag extends TRAD_Text_Tag {
+	public function get_name() { return 'trad-reading-time'; }
+	public function get_title() { return __( 'Reading Time', 'turbo-addons-elementor' ); }
+	protected function get_value() { return trad_get_dynamic_url_token_value( 'post_reading_time' ); }
+}
+
+class TRAD_Text_Term_Name_Tag extends TRAD_Text_Tag {
+	public function get_name() { return 'trad-term-name'; }
+	public function get_title() { return __( 'Term Name', 'turbo-addons-elementor' ); }
+	protected function get_value() { return trad_get_dynamic_url_token_value( 'term_name' ); }
+}
+
+class TRAD_Text_Term_Description_Tag extends TRAD_Text_Tag {
+	public function get_name() { return 'trad-term-description'; }
+	public function get_title() { return __( 'Term Description', 'turbo-addons-elementor' ); }
+	protected function get_value() { return trad_get_dynamic_url_token_value( 'term_description' ); }
+}
+
+class TRAD_Text_Term_Count_Tag extends TRAD_Text_Tag {
+	public function get_name() { return 'trad-term-count'; }
+	public function get_title() { return __( 'Term Post Count', 'turbo-addons-elementor' ); }
+	protected function get_value() { return trad_get_dynamic_url_token_value( 'term_count' ); }
+}
+
+class TRAD_Url_Term_Tag extends TRAD_Url_Tag {
+	public function get_name() { return 'trad-term-url'; }
+	public function get_title() { return __( 'Term URL', 'turbo-addons-elementor' ); }
+	protected function get_url() { return trad_get_dynamic_url_token_value( 'term_url' ); }
+}
+
+class TRAD_Text_Product_Price_Tag extends TRAD_Text_Tag {
+	public function get_name() { return 'trad-product-price'; }
+	public function get_title() { return __( 'Product Price', 'turbo-addons-elementor' ); }
+	protected function get_value() { return trad_get_dynamic_url_token_value( 'product_price' ); }
+}
+
 class TRAD_Text_Post_Excerpt_Tag extends TRAD_Text_Tag {
 	public function get_name() { return 'trad-post-excerpt'; }
 	public function get_title() { return __( 'Post Excerpt', 'turbo-addons-elementor' ); }
@@ -443,8 +485,19 @@ class TRAD_Image_Featured_Image_Tag extends TRAD_Image_Tag {
 	public function get_name() { return 'trad-featured-image'; }
 	public function get_title() { return __( 'Featured Image', 'turbo-addons-elementor' ); }
 	protected function get_image_data() {
-		$post_id  = is_singular() ? get_queried_object_id() : 0;
+		$post_id  = trad_dynamic_post_id();
 		$thumb_id = $post_id ? get_post_thumbnail_id( $post_id ) : 0;
+
+		return trad_get_attachment_image_data( $thumb_id );
+	}
+}
+
+class TRAD_Image_Term_Image_Tag extends TRAD_Image_Tag {
+	public function get_name() { return 'trad-term-image'; }
+	public function get_title() { return __( 'Term Image', 'turbo-addons-elementor' ); }
+	protected function get_image_data() {
+		$term     = function_exists( 'trad_get_context_term' ) ? trad_get_context_term() : null;
+		$thumb_id = $term ? absint( get_term_meta( $term->term_id, 'thumbnail_id', true ) ) : 0;
 
 		return trad_get_attachment_image_data( $thumb_id );
 	}
@@ -485,10 +538,10 @@ class TRAD_Image_Product_Image_Tag extends TRAD_Image_Tag {
 			return [ 'id' => '', 'url' => '' ];
 		}
 
-		$queried = get_queried_object();
+		$post_id = trad_dynamic_post_id();
 
-		if ( $queried instanceof \WP_Post && 'product' === $queried->post_type ) {
-			return trad_get_attachment_image_data( get_post_thumbnail_id( $queried ), 'woocommerce_single' );
+		if ( $post_id && 'product' === get_post_type( $post_id ) ) {
+			return trad_get_attachment_image_data( get_post_thumbnail_id( $post_id ), 'woocommerce_single' );
 		}
 
 		return [ 'id' => '', 'url' => '' ];
@@ -551,6 +604,13 @@ if ( ! function_exists( 'trad_register_dynamic_tags' ) ) {
 			'TRAD_Image_Featured_Image_Tag',
 			'TRAD_Image_Author_Avatar_Tag',
 			'TRAD_Image_Current_User_Avatar_Tag',
+			'TRAD_Text_Post_Content_Tag',
+			'TRAD_Text_Reading_Time_Tag',
+			'TRAD_Text_Term_Name_Tag',
+			'TRAD_Text_Term_Description_Tag',
+			'TRAD_Text_Term_Count_Tag',
+			'TRAD_Url_Term_Tag',
+			'TRAD_Image_Term_Image_Tag',
 		];
 
 		if ( trad_is_woocommerce_active() ) {
@@ -568,6 +628,7 @@ if ( ! function_exists( 'trad_register_dynamic_tags' ) ) {
 				'TRAD_Url_Lost_Password_Tag',
 				'TRAD_Url_Add_To_Cart_Tag',
 				'TRAD_Image_Product_Image_Tag',
+				'TRAD_Text_Product_Price_Tag',
 			] );
 		}
 

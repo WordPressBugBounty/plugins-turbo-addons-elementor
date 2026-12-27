@@ -689,7 +689,7 @@ class TRAD_Accordion_Slider_Widget extends Widget_Base {
 										<p class="project-card__desc"><?php echo esc_html( $desc ); ?></p>
 									<?php endif; ?>
 									<?php if ( $btn_text ) : ?>
-										<a class="project-card__btn" href="<?php echo esc_url( $link ); ?>"<?php echo esc_attr( $target ); ?>>
+										<a class="project-card__btn" href="<?php echo esc_url( $link ); ?>"<?php echo $target ? ' target="_blank" rel="noopener"' : ''; ?>>
 											<?php echo esc_html( $btn_text ); ?>
 										</a>
 									<?php endif; ?>

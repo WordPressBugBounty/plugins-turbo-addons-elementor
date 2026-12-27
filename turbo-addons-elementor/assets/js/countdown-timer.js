@@ -1,5 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
     const initializeCountdown = function (container) {
+        // One timer per container.
+        if (container.dataset.initialized) return;
+        container.dataset.initialized = 'true';
+
         // Get target date and message (already sanitized on the server side)
         const targetDate = new Date(container.getAttribute('data-target-date')).getTime();
         const messageWhenDone = container.getAttribute('data-message-when-done');
@@ -16,8 +20,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Set up the countdown interval
         const countdownInterval = setInterval(function () {
+            // Removed from the page (e.g. re-rendered in the editor): stop.
+            if (!container.isConnected) {
+                clearInterval(countdownInterval);
+                return;
+            }
+
             const now = new Date().getTime();
-            const timeLeft = targetDate - now;
+            const remaining = targetDate - now;
+            const timeLeft = Math.max(0, remaining);
 
             // Calculate time components
             const months = Math.floor(timeLeft / (1000 * 60 * 60 * 24 * 30));
@@ -34,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
             container.querySelector('.trad-seconds').innerHTML = seconds < 10 ? '0' + seconds : seconds;
 
             // If countdown is over
-            if (timeLeft < 0) {
+            if (remaining <= 0) {
                 clearInterval(countdownInterval);
 
                 // Hide the countdown and show the message
@@ -67,10 +78,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const observer = new MutationObserver(() => {
         const countdownContainers = document.querySelectorAll('.trad-countdown-main');
         countdownContainers.forEach((container) => {
-            if (!container.dataset.initialized) {
-                initializeCountdown(container);
-                container.dataset.initialized = true; // Mark as initialized
-            }
+            initializeCountdown(container);
         });
     });
 

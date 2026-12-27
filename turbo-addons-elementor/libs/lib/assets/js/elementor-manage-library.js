@@ -129,10 +129,40 @@
                     },
                     success: function(data, textStatus, XMLHttpRequest) {
                         // console.log('data', data);
-                        var xl_data = JSON.parse(data); 
-                        elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
+                        var xl_data, missing = {};
+                        try {
+                            // An error answer arrives as an object ({success:false}), a template as JSON text.
+                            xl_data = ( typeof data === 'string' ) ? JSON.parse(data) : data;
+                            if ( ! Array.isArray( xl_data ) ) {
+                                var info = ( xl_data && xl_data.data ) || {};
+                                throw new Error( info.error || info.message || '' );
+                            }
+                            // Widgets from plugins that are not active here (e.g. MetForm) make Elementor throw
+                            // "Element type not found" and the insert never finishes. Skip them and tell the user.
+                            var known = elementor.widgetsCache || ( elementor.config && elementor.config.widgets ) || {};
+                            var strip = function( els ) {
+                                return ( els || [] ).filter( function( el ) {
+                                    if ( el.elType === 'widget' && el.widgetType && ! known[ el.widgetType ] ) {
+                                        missing[ el.widgetType ] = true;
+                                        return false;
+                                    }
+                                    el.elements = strip( el.elements );
+                                    return true;
+                                } );
+                            };
+                            xl_data = strip( xl_data );
+                            elementor.getPreviewView().addChildModel(xl_data, {silent: 0});
+                        } catch ( err ) {
+                            $('.trad-lib-content').removeClass('loading');
+                            window.alert( 'Could not insert this template. ' + ( err && err.message ? err.message : '' ) );
+                            return;
+                        }
                         $('.trad-lib-content').removeClass('loading');
                         $('#elementor-editor-wrapper').find('.trad-lib-wrap').hide();
+                        var skipped = Object.keys( missing );
+                        if ( skipped.length ) {
+                            window.alert( 'Template inserted. Some parts need another plugin and were skipped: ' + skipped.join( ', ' ) + '. Install and activate that plugin, then insert the template again to get them.' );
+                        }
 
                         //Added Reset =================================
                         // Reset tab selection and set "Page" as active
@@ -296,6 +326,10 @@
                         $('.item-wrap').imagesLoaded( function() {
                         $('.item-wrap').masonry('layout');
                         });
+                    },
+
+                    error: function() {
+                        $('.trad-lib-content').removeClass('loading').html( $('<h3 class="no-found"></h3>').text('Could not load the templates. Please try again.') );
                     },
 
                   });

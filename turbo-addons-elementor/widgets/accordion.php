@@ -35,7 +35,7 @@ class TRAD_Accordion_Widget extends Widget_Base {
     }
 
     public function get_script_depends() {
-        return [ 'trad-accordion-script' ];
+        return [ 'jquery' ]; // the toggle script is printed by render()
     }
 
     protected function register_controls() {

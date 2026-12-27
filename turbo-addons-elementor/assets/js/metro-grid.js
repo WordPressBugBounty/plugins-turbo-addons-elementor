@@ -5,6 +5,11 @@
 (function ($) {
     'use strict';
 
+    // Item texts and URLs go into an HTML string below: escape them.
+    const esc = (value) => String(value == null ? '' : value)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+
     class TradMetroGrid {
         constructor(scope) {
             this.$scope = scope;
@@ -16,6 +21,10 @@
             this.enableHoverMobile = this.$wrapper.data('enable-hover-mobile');
             this.items = [];
             this.currentIndex = 0;
+
+            // Elementor's hook and document.ready both start the grid: bind once.
+            if (!this.$wrapper.length || this.$wrapper.data('tradMetroReady')) return;
+            this.$wrapper.data('tradMetroReady', true);
 
             this.init();
         }
@@ -117,10 +126,10 @@
                     const videoId = this.getVimeoId(item.videoSrc);
                     mediaHTML = `<iframe src="https://player.vimeo.com/video/${videoId}?autoplay=1" frameborder="0" allowfullscreen style="width:80vw;height:45vw;max-height:80vh;"></iframe>`;
                 } else {
-                    mediaHTML = `<video src="${item.videoSrc}" controls autoplay style="max-width:90vw;max-height:80vh;"></video>`;
+                    mediaHTML = `<video src="${esc(item.videoSrc)}" controls autoplay style="max-width:90vw;max-height:80vh;"></video>`;
                 }
             } else {
-                mediaHTML = `<img src="${item.imageSrc}" alt="${item.title || ''}">`;
+                mediaHTML = `<img src="${esc(item.imageSrc)}" alt="${esc(item.title)}">`;
             }
 
             const lightboxHTML = `
@@ -199,12 +208,12 @@
         }
 
         getYouTubeId(url) {
-            const match = url.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+            const match = String(url || '').match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
             return match ? match[1] : '';
         }
 
         getVimeoId(url) {
-            const match = url.match(/vimeo\.com\/(\d+)/);
+            const match = String(url || '').match(/vimeo\.com\/(\d+)/);
             return match ? match[1] : '';
         }
     }

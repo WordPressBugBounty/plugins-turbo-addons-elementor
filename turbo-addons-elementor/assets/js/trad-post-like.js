@@ -79,8 +79,8 @@
             if (res.data.active === 'unlike') {
                 wrapper.find('.trad-unlike-btn').addClass('active');
             }
-
-            // UX restore
+        }).always(function () {
+            // UX restore, also when the request fails
             wrapper.find('.count').css('opacity', 1);
         });
     });

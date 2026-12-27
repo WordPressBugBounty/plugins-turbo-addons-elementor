@@ -5,6 +5,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action('wp_ajax_trad_post_vote', 'trad_handle_post_vote');
 add_action('wp_ajax_nopriv_trad_post_vote', 'trad_handle_post_vote');
 
+add_action('wp_ajax_trad_get_vote_counts', 'trad_handle_get_vote_counts');
+add_action('wp_ajax_nopriv_trad_get_vote_counts', 'trad_handle_get_vote_counts');
+
+/**
+ * Current counts and the visitor's own vote (read only). Lets cached pages show the right state.
+ *
+ * @since 1.9.7
+ */
+function trad_handle_get_vote_counts() {
+
+    check_ajax_referer( 'trad_post_like_nonce', 'nonce' );
+
+    $post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
+    $post    = $post_id ? get_post( $post_id ) : null;
+    if ( ! $post || 'publish' !== $post->post_status || ! is_post_type_viewable( $post->post_type ) || post_password_required( $post ) ) {
+        wp_send_json_error( [ 'message' => 'Invalid post' ], 400 );
+    }
+
+    $voter_id = '';
+    if ( is_user_logged_in() ) {
+        $voter_id = 'user_' . get_current_user_id();
+    } elseif ( ! empty( $_POST['voter_id'] ) ) {
+        $guest_id = sanitize_text_field( wp_unslash( $_POST['voter_id'] ) );
+        $voter_id = preg_match( '/^v_[a-z0-9]{6,40}$/', $guest_id ) ? $guest_id : '';
+    }
+    $vote = $voter_id ? get_post_meta( $post_id, 'trad_vote_' . md5( $voter_id ), true ) : '';
+
+    wp_send_json_success( [
+        'like'   => (int) get_post_meta( $post_id, '_post_like_count', true ),
+        'unlike' => (int) get_post_meta( $post_id, '_post_unlike_count', true ),
+        'active' => in_array( $vote, [ 'like', 'unlike' ], true ) ? $vote : 'none',
+    ] );
+}
+
 function trad_handle_post_vote() {
 
     check_ajax_referer('trad_post_like_nonce', 'nonce');

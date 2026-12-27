@@ -1865,6 +1865,11 @@ class Trad_Audio_Player extends Widget_Base {
             'mute'   => !empty($settings['trad_audio_player_mute_icon']['value']) ? $settings['trad_audio_player_mute_icon']['value'] : '',
         ];
 
+        // The player script prints these as class names: allow class characters only.
+        $icons = array_map( function ( $icon ) {
+            return is_string( $icon ) ? preg_replace( '/[^A-Za-z0-9_\- ]/', '', $icon ) : '';
+        }, $icons );
+
         $player_icons_json = esc_attr(wp_json_encode($icons));
 
         $data_settings = [

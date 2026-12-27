@@ -64,6 +64,7 @@ class Helper {
                 'modal-popup',
                 // '360-photo-viewer',
                 'metro-grid',
+                'loop-grid',
             ];
         }
 
@@ -121,6 +122,7 @@ class Helper {
             'modal-popup'              => 'Modal Popup',
             // '360-photo-viewer'         => '360° Photo Viewer',
             'metro-grid'               => 'Metro Grid',
+            'loop-grid'                => 'Loop Grid',
         ];
 
         $widget_categories = [
@@ -154,6 +156,7 @@ class Helper {
                 'contact-form-7',
                 'advance-search',
                 'like-unlike',
+                'loop-grid',
             ],
             'MARKETING' => [
                 'debit-card',

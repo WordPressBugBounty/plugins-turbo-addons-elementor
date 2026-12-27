@@ -1462,7 +1462,7 @@ class TRAD_Pricing_Table_Widget extends Widget_Base {
 			</div>
 
 			<div class="trad-pricing-table-action">
-				<a href="<?php echo esc_url( $button_url ); ?>" <?php echo esc_attr( $button_target ); ?> <?php echo esc_attr( $button_nofollow ); ?> class="button button-pricing-action"><?php echo esc_html( $settings['button_text'] ); ?></a>
+				<a href="<?php echo esc_url( $button_url ); ?>" <?php echo $button_target ? 'target="_blank"' : ''; ?> <?php echo $button_nofollow ? 'rel="nofollow"' : ''; ?> class="button button-pricing-action"><?php echo esc_html( $settings['button_text'] ); ?></a>
 
 			</div>
 		</div>

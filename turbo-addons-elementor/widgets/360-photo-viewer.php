@@ -956,7 +956,7 @@ class TRAD_360_Photo_Viewer extends Widget_Base {
             <div class="trad-360-viewer-container elementor-widget-turbo-360-photo-viewer" 
                  data-vr-hover="<?php echo esc_attr( $settings['vr_button_hover_animation'] ?? 'scale' ); ?>"
                  id="trad-360-viewer-<?php echo esc_attr( $widget_id ); ?>"
-                 data-settings='<?php echo wp_json_encode( $viewer_settings ); ?>'
+                 data-settings="<?php echo esc_attr( wp_json_encode( $viewer_settings ) ); ?>"
                  data-image="<?php echo esc_url( $settings['360_image']['url'] ); ?>">
             </div>
 

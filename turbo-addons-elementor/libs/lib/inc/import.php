@@ -35,6 +35,34 @@ if (did_action('elementor/loaded')) {
 
 		public function export_template($template_id) {}
 
+		/**
+		 * Walk the original and the imported content side by side. Where the import replaced an
+		 * image with Elementor's placeholder, put back the original (remote) image URL.
+		 */
+		private function keep_remote_images($original, $imported)
+		{
+			if (!is_array($original) || !is_array($imported)) {
+				return $imported;
+			}
+			$placeholder = \Elementor\Utils::get_placeholder_image_src();
+			if (
+				isset($imported['url'], $original['url']) &&
+				$imported['url'] === $placeholder &&
+				is_string($original['url']) && $original['url'] !== $placeholder &&
+				wp_http_validate_url($original['url'])
+			) {
+				$imported['url'] = esc_url_raw($original['url']);
+				$imported['id']  = '';
+				return $imported;
+			}
+			foreach ($imported as $key => $value) {
+				if (isset($original[$key])) {
+					$imported[$key] = $this->keep_remote_images($original[$key], $value);
+				}
+			}
+			return $imported;
+		}
+
 		public function xl_tab_import_data()
 		{
 			// error handle
@@ -92,7 +120,11 @@ if (did_action('elementor/loaded')) {
 			}
 
 			$content = $data['content'];
+			$original = $content;
 			$content = $this->process_export_import_content($content, 'on_import');
+			// Images WordPress refuses to sideload (e.g. SVG when SVG uploads are off) come back as
+			// Elementor's grey placeholder; keep the template's original image instead.
+			$content = $this->keep_remote_images($original, $content);
 			$content = $this->replace_elements_ids($content);
 
 			echo wp_json_encode($content);

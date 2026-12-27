@@ -1665,8 +1665,8 @@ class Trad_Data_Table extends Widget_Base {
                             } elseif ( $item['trad_tbody_content_condition'] === 'btn' ) {
                                 // Render button cells
                                 if ( ! empty( $item['trad_btn_title'] && $item['trad_btn_links'] ) ) {
-                                    $link_target   = $item['trad_btn_links']['is_external'] ? ' target="_blank"' : '';
-                                    $link_nofollow = $item['trad_btn_links']['nofollow'] ? ' rel="nofollow"' : '';
+                                    $link_target   = ! empty( $item['trad_btn_links']['is_external'] ) ? ' target="_blank"' : '';
+                                    $link_nofollow = ! empty( $item['trad_btn_links']['nofollow'] ) ? ' rel="nofollow"' : '';
 
                                     // ✅ Sanitize button title
                                     $btn_title = sanitize_text_field( $item['trad_btn_title'] );
@@ -1675,8 +1675,8 @@ class Trad_Data_Table extends Widget_Base {
                                         '<td%s><div class="trad_data_table_content"><a href="%s" class="btn trad_data_table_custom_btn"%s%s>%s</a></div></td>',
                                         $td_style ? ' style="' . esc_attr( $td_style ) . '"' : '', // ✅ escape at output
                                         esc_url( $item['trad_btn_links']['url'] ),
-                                        ! empty( $link_target ) ? ' ' . esc_attr( $link_target ) : '',
-                                        ! empty( $link_nofollow ) ? ' ' . esc_attr( $link_nofollow ) : '',
+                                        $link_target ? ' target="_blank"' : '',
+                                        $link_nofollow ? ' rel="nofollow"' : '',
                                         esc_html( $btn_title )
                                     );
                                 }

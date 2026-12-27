@@ -65,7 +65,7 @@
         // Manually add Reject button if it doesn't exist
         if (!jQuery('.cc-reject').length) {
             // console.log("Adding Reject Button...");
-            jQuery('.cc-compliance').append('<a class="cc-btn cc-reject" role="button" tabindex="0">' + settings.content.reject + '</a>');
+            jQuery('.cc-compliance').append(jQuery('<a class="cc-btn cc-reject" role="button" tabindex="0"></a>').text(settings.content.reject));
         }
 
         // Handle Reject button click

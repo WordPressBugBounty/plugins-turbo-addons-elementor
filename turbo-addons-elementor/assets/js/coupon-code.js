@@ -22,44 +22,34 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    const observer = new MutationObserver(() => {
-        document.querySelectorAll(".trad_copy_button_text").forEach(copyBtn => {
-            if (copyBtn.dataset.bound === "true") return;
-            copyBtn.dataset.bound = "true";
+    // Delegated, so it works for buttons that are on the page from the start and for ones added later.
+    document.addEventListener("click", async (event) => {
+        const copyBtn = event.target.closest && event.target.closest(".trad_copy_button_text");
+        if (!copyBtn || copyBtn.classList.contains('active')) return;
 
-            copyBtn.addEventListener("click", async () => {
-                let target = copyBtn.getAttribute('data-target');
-                let copiedText = copyBtn.getAttribute('data-copied') || 'COPIED';
-                let code = '';
+        const copiedText = copyBtn.getAttribute('data-copied') || 'COPIED';
+        let code = '';
 
-                if (target === '3') {
-                    code = copyBtn.getAttribute('data-code') || '';
-                } else {
-                    const codeElement = copyBtn.closest('.trad-coupon-code-inner')?.querySelector('.trad-coupon-code');
-                    code = codeElement?.textContent?.trim() || '';
-                }
+        if (copyBtn.getAttribute('data-target') === '3') {
+            code = copyBtn.getAttribute('data-code') || '';
+        } else {
+            const codeElement = copyBtn.closest('.trad-coupon-code-inner')?.querySelector('.trad-coupon-code');
+            code = codeElement?.textContent?.trim() || '';
+        }
 
-                if (!code) return;
+        if (!code) return;
 
-                const originalText = copyBtn.textContent;
-                copyBtn.classList.add('active');
+        const originalText = copyBtn.textContent;
+        copyBtn.classList.add('active');
 
-                const success = await copyTextToClipboard(code);
-
-                if (success) {
-                    copyBtn.textContent = copiedText;
-                    setTimeout(() => {
-                        copyBtn.textContent = originalText;
-                        copyBtn.classList.remove('active');
-                    }, 3000);
-                }
-            });
-        });
-
-        if (document.querySelectorAll(".trad_copy_button_text").length > 0) {
-            observer.disconnect();
+        if (await copyTextToClipboard(code)) {
+            copyBtn.textContent = copiedText;
+            setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.classList.remove('active');
+            }, 3000);
+        } else {
+            copyBtn.classList.remove('active');
         }
     });
-
-    observer.observe(document.body, { childList: true, subtree: true });
 });

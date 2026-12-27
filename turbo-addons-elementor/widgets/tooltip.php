@@ -400,7 +400,8 @@ class Trad_Tooltip extends Widget_Base {
         ?>
         <div class="trad-tooltip-container" data-position="<?php echo esc_attr( $tooltip_position ); ?>">
             <span class="trad-tooltip-target"><?php echo wp_kses_post( $tooltip_target_html ); ?></span>
-            <span class="trad-tooltip">
+            <?php // The shared tooltip CSS shows/positions `.trad-tooltip[data-trigger][data-position]`, so the span needs both. ?>
+            <span class="trad-tooltip" data-trigger="hover" data-position="<?php echo esc_attr( $tooltip_position ); ?>">
                 <?php echo wp_kses_post($tooltip_text); ?> <!-- Ensure the tooltip text is escaped -->
             </span>
         </div>

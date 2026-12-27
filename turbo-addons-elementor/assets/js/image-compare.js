@@ -13,6 +13,15 @@
                 before_label: ot, // Set a custom before label
                 after_label: mt  // Set a custom after label
             });
+
+            // twentytwenty measures the image height once, on init. If the images are still
+            // loading (a new image picked in the editor, slow or lazy images on the page), the
+            // slider stays 0px tall. Re-measure once each image has loaded.
+            s.find('img').each(function () {
+                if (!this.complete || !this.naturalWidth) {
+                    $(this).one('load', function () { $(window).trigger('resize.twentytwenty'); });
+                }
+            });
         }
     };
 

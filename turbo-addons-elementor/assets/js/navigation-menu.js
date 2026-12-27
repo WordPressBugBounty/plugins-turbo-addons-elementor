@@ -76,7 +76,7 @@
 				});
 
 				// Reset Subs on Document click
-				$( document ).mouseup(function (e) {
+				$( document ).on('mouseup', function (e) {
 					if ( ! subMenuFirst.is(e.target) && subMenuFirst.has(e.target).length === 0 ) {
 						subMenuFirst.not().removeClass('trad-sub-open');
 						subMenuAnimation( subMenuFirst.children('.trad-sub-menu'), false );

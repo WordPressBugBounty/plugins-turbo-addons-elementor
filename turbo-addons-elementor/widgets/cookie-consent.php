@@ -909,7 +909,7 @@ class Trad_Cookie_Consent extends Widget_Base {
                 'domain' => esc_url_raw( wp_unslash( isset( $_SERVER['HTTP_HOST'] ) ? $_SERVER['HTTP_HOST'] : '' ) ),
                 'expiryDays' => absint($settings['trad_cookie_expiry_days']['size']),
             ]
-        ]));
+        ], JSON_HEX_TAG | JSON_HEX_AMP)); // the consent script inserts these texts as HTML: keep encoded tags encoded
     
         if (\Elementor\Plugin::$instance->editor->is_edit_mode()) : ?>
             <div role="dialog" aria-live="polite" aria-label="cookieconsent" aria-describedby="cookieconsent:desc" class="cc-window <?php echo esc_attr($cc_position); ?> cc-type-info cc-banner cc-theme-block">

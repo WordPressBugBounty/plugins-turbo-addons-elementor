@@ -993,23 +993,23 @@ class Trad_News_Ticker extends Widget_Base {
                     (function () {
                         window.taNewsTickers = window.taNewsTickers || [];
                         window.taNewsTickers.push({
-                            id: "<?php echo esc_attr( $id ); ?>",
-                            effect: "<?php echo esc_attr($effect); ?>",
-                            data: <?php echo wp_json_encode($news_data); ?>
+                            id: "<?php echo esc_js( $id ); ?>",
+                            effect: "<?php echo esc_js($effect); ?>",
+                            data: <?php echo wp_json_encode($news_data, JSON_HEX_TAG | JSON_HEX_AMP); ?>
                         });
 
                         jQuery(document).ready(function ($) {
-                            const $el = $("#" + "<?php echo esc_attr( $id ); ?>");
+                            const $el = $("#" + "<?php echo esc_js( $id ); ?>");
 
                             if ($el.length && typeof $el.easyNewsTicker === 'function' && !$el.data('initialized')) {
                                 $el.data('initialized', true);
                                 $el.easyNewsTicker({
                                     animation: {
-                                        effect: "<?php echo esc_attr($effect); ?>",
+                                        effect: "<?php echo esc_js($effect); ?>",
                                         easing: "easeInOutExpo",
                                         duration: 1000
                                     },
-                                    data: <?php echo wp_json_encode($news_data); ?>
+                                    data: <?php echo wp_json_encode($news_data, JSON_HEX_TAG | JSON_HEX_AMP); ?>
                                 });
                                 // 👇 Change the default label text after init
                                 $el.closest('.trad-news-ticker-wrapper').find('.ent_label span').text("<?php echo esc_js($label_text); ?>");
@@ -1018,10 +1018,10 @@ class Trad_News_Ticker extends Widget_Base {
 
                                 $label.css({
                                     'background-color': "<?php echo esc_js($label_bg); ?>",
-                                    'padding': "<?php echo esc_attr($padding_str); ?>",
-                                    'margin': "<?php echo esc_attr($margin_str); ?>",
-                                    'border': "<?php echo esc_attr($border_string); ?>",
-                                    'border-radius': "<?php echo esc_attr($radius_string); ?>"
+                                    'padding': "<?php echo esc_js($padding_str); ?>",
+                                    'margin': "<?php echo esc_js($margin_str); ?>",
+                                    'border': "<?php echo esc_js($border_string); ?>",
+                                    'border-radius': "<?php echo esc_js($radius_string); ?>"
                                 });
 
                                 let $labelSpan = $el.closest('.trad-news-ticker-wrapper').find('.ent_label span');
@@ -1031,10 +1031,10 @@ class Trad_News_Ticker extends Widget_Base {
 
                                 // Then apply styles
                                 $labelSpan.css({
-                                    'font-size': "<?php echo esc_attr($font_size); ?>",
-                                    'font-weight': "<?php echo esc_attr($font_weight); ?>",
-                                    'font-family': "<?php echo esc_attr($font_family); ?>",
-                                    'text-transform': "<?php echo esc_attr($text_transform); ?>"
+                                    'font-size': "<?php echo esc_js($font_size); ?>",
+                                    'font-weight': "<?php echo esc_js($font_weight); ?>",
+                                    'font-family': "<?php echo esc_js($font_family); ?>",
+                                    'text-transform': "<?php echo esc_js($text_transform); ?>"
                                 });
 
                                 // ✅ Ticker background color from Elementor control
@@ -1042,10 +1042,10 @@ class Trad_News_Ticker extends Widget_Base {
 
                                 $ticker_container.css({
                                     'background-color': "<?php echo esc_js($ticker_container_bg); ?>",
-                                    'padding': "<?php echo esc_attr($ticker_container_padding_str); ?>",
-                                    'margin': "<?php echo esc_attr($ticker_container_margin_str); ?>",
-                                    'border': "<?php echo esc_attr($ticker_container_border_string); ?>",
-                                    'border-radius': "<?php echo esc_attr($ticker_container_radius_string); ?>"
+                                    'padding': "<?php echo esc_js($ticker_container_padding_str); ?>",
+                                    'margin': "<?php echo esc_js($ticker_container_margin_str); ?>",
+                                    'border': "<?php echo esc_js($ticker_container_border_string); ?>",
+                                    'border-radius': "<?php echo esc_js($ticker_container_radius_string); ?>"
                                 });
 
                                 // ✅ Ticker Item background color from Elementor control
@@ -1053,51 +1053,51 @@ class Trad_News_Ticker extends Widget_Base {
 
                                 $ticker_container_item.css({
                                     'background-color': "<?php echo esc_js($ticker_container_item_bg); ?>",
-                                    'padding': "<?php echo esc_attr($ticker_container_item_padding_str); ?>",
-                                    'margin': "<?php echo esc_attr($ticker_container_item_margin_str); ?>",
-                                    'border': "<?php echo esc_attr($ticker_container_item_border_string); ?>",
-                                    'border-radius': "<?php echo esc_attr($ticker_container_item_radius_string); ?>"
+                                    'padding': "<?php echo esc_js($ticker_container_item_padding_str); ?>",
+                                    'margin': "<?php echo esc_js($ticker_container_item_margin_str); ?>",
+                                    'border': "<?php echo esc_js($ticker_container_item_border_string); ?>",
+                                    'border-radius': "<?php echo esc_js($ticker_container_item_radius_string); ?>"
                                 });
 
                                 //Ticker Item Font
                                 let $ticker_container_item_font_convert = $el.closest('.trad-news-ticker-wrapper').find('.ent_prefix');
                                 // Then apply styles
                                 $ticker_container_item_font_convert.css({
-                                    'font-size': "<?php echo esc_attr($trad_news_ticker_container_item_font_size); ?>",
-                                    'font-weight': "<?php echo esc_attr($trad_news_ticker_container_item_font_weight); ?>",
-                                    'font-family': "<?php echo esc_attr($trad_news_ticker_container_item_font_family); ?>",
-                                    'text-transform': "<?php echo esc_attr($trad_news_ticker_container_item_text_transform); ?>"
+                                    'font-size': "<?php echo esc_js($trad_news_ticker_container_item_font_size); ?>",
+                                    'font-weight': "<?php echo esc_js($trad_news_ticker_container_item_font_weight); ?>",
+                                    'font-family': "<?php echo esc_js($trad_news_ticker_container_item_font_family); ?>",
+                                    'text-transform': "<?php echo esc_js($trad_news_ticker_container_item_text_transform); ?>"
                                 });
 
                                 //Ticker Item Date
                                 let $ticker_date = $el.closest('.trad-news-ticker-wrapper').find('.ent_date');
                                 // Then apply styles
                                 $ticker_date.css({
-                                    'font-size': "<?php echo esc_attr($trad_news_ticker_date_font_size); ?>",
-                                    'font-weight': "<?php echo esc_attr($trad_news_ticker_date_font_weight); ?>",
-                                    'font-family': "<?php echo esc_attr($trad_news_ticker_date_font_family); ?>",
-                                    'text-transform': "<?php echo esc_attr($trad_news_ticker_date_text_transform); ?>"
+                                    'font-size': "<?php echo esc_js($trad_news_ticker_date_font_size); ?>",
+                                    'font-weight': "<?php echo esc_js($trad_news_ticker_date_font_weight); ?>",
+                                    'font-family': "<?php echo esc_js($trad_news_ticker_date_font_family); ?>",
+                                    'text-transform': "<?php echo esc_js($trad_news_ticker_date_text_transform); ?>"
                                 });
 
                                 //Ticker Item Date
                                 let $ticker_heading = $el.closest('.trad-news-ticker-wrapper').find('.ent_heading');
                                 // Then apply styles
                                 $ticker_heading.css({
-                                    'font-size': "<?php echo esc_attr($trad_news_ticker_heading_font_size); ?>",
-                                    'font-weight': "<?php echo esc_attr($trad_news_ticker_heading_font_weight); ?>",
-                                    'font-family': "<?php echo esc_attr($trad_news_ticker_heading_font_family); ?>",
-                                    'text-transform': "<?php echo esc_attr($trad_news_ticker_heading_text_transform); ?>"
+                                    'font-size': "<?php echo esc_js($trad_news_ticker_heading_font_size); ?>",
+                                    'font-weight': "<?php echo esc_js($trad_news_ticker_heading_font_weight); ?>",
+                                    'font-family': "<?php echo esc_js($trad_news_ticker_heading_font_family); ?>",
+                                    'text-transform': "<?php echo esc_js($trad_news_ticker_heading_text_transform); ?>"
   
                                 });
 
                                 let $ticker_text_decoration_headings = $el.closest('.trad-news-ticker-wrapper').find('.ent_heading');
                                 $ticker_text_decoration_headings.css({
-                                    'text-decoration': "<?php echo esc_attr($trad_news_ticker_heading_text_decoration); ?>"
+                                    'text-decoration': "<?php echo esc_js($trad_news_ticker_heading_text_decoration); ?>"
   
                                 });
 
                                 // ✅ If effect is scroll, hide navigation
-                                if ("<?php echo esc_attr($effect); ?>" === "scroll") {
+                                if ("<?php echo esc_js($effect); ?>" === "scroll") {
                                     const $nav = $el.closest('.trad-news-ticker-wrapper').find('.ent_navigation');
                                     if ($nav.length) {
                                         $nav.hide();

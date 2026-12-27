@@ -34,7 +34,7 @@
 }
 .trad-custom-button-container{
     position: relative;
-    overflow: hidden;
+    /* no overflow:hidden here: the button clips its own hover effect, and clipping the container cut the box shadow into a square */
 }
 
 .trad-custom-button-container .text-wrapper{
